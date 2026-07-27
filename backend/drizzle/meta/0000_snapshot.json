@@ -1,0 +1,558 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "prevId": "",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "clerk_user_id": {
+          "name": "clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'customer'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_clerk_user_id_unique": {
+          "columns": [
+            "clerk_user_id"
+          ],
+          "nullsNotDistinct": false,
+          "name": "users_clerk_user_id_unique"
+        }
+      },
+      "checkConstraints": {
+        "users_id_not_null": {
+          "name": "users_id_not_null",
+          "value": "NOT NULL id"
+        },
+        "users_clerk_user_id_not_null": {
+          "name": "users_clerk_user_id_not_null",
+          "value": "NOT NULL clerk_user_id"
+        },
+        "users_email_not_null": {
+          "name": "users_email_not_null",
+          "value": "NOT NULL email"
+        },
+        "users_role_not_null": {
+          "name": "users_role_not_null",
+          "value": "NOT NULL role"
+        },
+        "users_created_at_not_null": {
+          "name": "users_created_at_not_null",
+          "value": "NOT NULL created_at"
+        },
+        "users_updated_at_not_null": {
+          "name": "users_updated_at_not_null",
+          "value": "NOT NULL updated_at"
+        }
+      },
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.checkout_sessions": {
+      "name": "checkout_sessions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "polar_checkout_id": {
+          "name": "polar_checkout_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lines": {
+          "name": "lines",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_cents": {
+          "name": "total_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "checkout_sessions_user_id_users_id_fk": {
+          "name": "checkout_sessions_user_id_users_id_fk",
+          "tableFrom": "checkout_sessions",
+          "tableTo": "users",
+          "schemaTo": "public",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "checkout_sessions_polar_checkout_id_unique": {
+          "columns": [
+            "polar_checkout_id"
+          ],
+          "nullsNotDistinct": false,
+          "name": "checkout_sessions_polar_checkout_id_unique"
+        }
+      },
+      "checkConstraints": {
+        "checkout_sessions_id_not_null": {
+          "name": "checkout_sessions_id_not_null",
+          "value": "NOT NULL id"
+        },
+        "checkout_sessions_user_id_not_null": {
+          "name": "checkout_sessions_user_id_not_null",
+          "value": "NOT NULL user_id"
+        },
+        "checkout_sessions_lines_not_null": {
+          "name": "checkout_sessions_lines_not_null",
+          "value": "NOT NULL lines"
+        },
+        "checkout_sessions_total_cents_not_null": {
+          "name": "checkout_sessions_total_cents_not_null",
+          "value": "NOT NULL total_cents"
+        },
+        "checkout_sessions_currency_not_null": {
+          "name": "checkout_sessions_currency_not_null",
+          "value": "NOT NULL currency"
+        },
+        "checkout_sessions_created_at_not_null": {
+          "name": "checkout_sessions_created_at_not_null",
+          "value": "NOT NULL created_at"
+        }
+      },
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.orders": {
+      "name": "orders",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "polar_checkout_id": {
+          "name": "polar_checkout_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "polar_order_id": {
+          "name": "polar_order_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_cents": {
+          "name": "total_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "orders_user_id_users_id_fk": {
+          "name": "orders_user_id_users_id_fk",
+          "tableFrom": "orders",
+          "tableTo": "users",
+          "schemaTo": "public",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "orders_polar_order_id_unique": {
+          "columns": [
+            "polar_order_id"
+          ],
+          "nullsNotDistinct": false,
+          "name": "orders_polar_order_id_unique"
+        }
+      },
+      "checkConstraints": {
+        "orders_id_not_null": {
+          "name": "orders_id_not_null",
+          "value": "NOT NULL id"
+        },
+        "orders_user_id_not_null": {
+          "name": "orders_user_id_not_null",
+          "value": "NOT NULL user_id"
+        },
+        "orders_status_not_null": {
+          "name": "orders_status_not_null",
+          "value": "NOT NULL status"
+        },
+        "orders_total_cents_not_null": {
+          "name": "orders_total_cents_not_null",
+          "value": "NOT NULL total_cents"
+        },
+        "orders_created_at_not_null": {
+          "name": "orders_created_at_not_null",
+          "value": "NOT NULL created_at"
+        },
+        "orders_updated_at_not_null": {
+          "name": "orders_updated_at_not_null",
+          "value": "NOT NULL updated_at"
+        }
+      },
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.order_items": {
+      "name": "order_items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "order_id": {
+          "name": "order_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_id": {
+          "name": "product_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit_price_cents": {
+          "name": "unit_price_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "order_items_order_id_orders_id_fk": {
+          "name": "order_items_order_id_orders_id_fk",
+          "tableFrom": "order_items",
+          "tableTo": "orders",
+          "schemaTo": "public",
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "order_items_product_id_products_id_fk": {
+          "name": "order_items_product_id_products_id_fk",
+          "tableFrom": "order_items",
+          "tableTo": "products",
+          "schemaTo": "public",
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "order_items_id_not_null": {
+          "name": "order_items_id_not_null",
+          "value": "NOT NULL id"
+        },
+        "order_items_order_id_not_null": {
+          "name": "order_items_order_id_not_null",
+          "value": "NOT NULL order_id"
+        },
+        "order_items_product_id_not_null": {
+          "name": "order_items_product_id_not_null",
+          "value": "NOT NULL product_id"
+        },
+        "order_items_quantity_not_null": {
+          "name": "order_items_quantity_not_null",
+          "value": "NOT NULL quantity"
+        },
+        "order_items_unit_price_cents_not_null": {
+          "name": "order_items_unit_price_cents_not_null",
+          "value": "NOT NULL unit_price_cents"
+        }
+      },
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.products": {
+      "name": "products",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'general'"
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "price_cents": {
+          "name": "price_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'usd'"
+        },
+        "image_url": {
+          "name": "image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "image_kit_file_id": {
+          "name": "image_kit_file_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "active": {
+          "name": "active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "products_slug_unique": {
+          "columns": [
+            "slug"
+          ],
+          "nullsNotDistinct": false,
+          "name": "products_slug_unique"
+        }
+      },
+      "checkConstraints": {
+        "products_id_not_null": {
+          "name": "products_id_not_null",
+          "value": "NOT NULL id"
+        },
+        "products_slug_not_null": {
+          "name": "products_slug_not_null",
+          "value": "NOT NULL slug"
+        },
+        "products_name_not_null": {
+          "name": "products_name_not_null",
+          "value": "NOT NULL name"
+        },
+        "products_category_not_null": {
+          "name": "products_category_not_null",
+          "value": "NOT NULL category"
+        },
+        "products_description_not_null": {
+          "name": "products_description_not_null",
+          "value": "NOT NULL description"
+        },
+        "products_price_cents_not_null": {
+          "name": "products_price_cents_not_null",
+          "value": "NOT NULL price_cents"
+        },
+        "products_currency_not_null": {
+          "name": "products_currency_not_null",
+          "value": "NOT NULL currency"
+        },
+        "products_active_not_null": {
+          "name": "products_active_not_null",
+          "value": "NOT NULL active"
+        },
+        "products_created_at_not_null": {
+          "name": "products_created_at_not_null",
+          "value": "NOT NULL created_at"
+        }
+      },
+      "policies": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {}
+  }
+}
